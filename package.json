@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "prepare": "husky",
-    "test": "echo \"no tests yet\""
+    "test": "echo \"no tests yet\"",
+    "format:fix": "prettier --write ."
   },
   "dependencies": {
     "react": "^19.2.5",

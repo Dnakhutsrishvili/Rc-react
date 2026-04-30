@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import React, { Component } from 'react';
 import { apiRequest } from '../utils/api';
 
 type Props<T> = {
@@ -6,22 +6,45 @@ type Props<T> = {
   render: (data: T) => React.ReactNode;
 };
 
-function DataFetcher<T>({ endpoint, render }: Props<T>) {
-  const [data, setData] = useState<T | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+type State<T> = {
+  data: T | null;
+  loading: boolean;
+  error: string | null;
+};
 
-  useEffect(() => {
-    apiRequest<T>(endpoint)
-      .then((res) => setData(res))
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false));
-  }, [endpoint]);
+class DataFetcher<T> extends Component<Props<T>, State<T>> {
+  state: State<T> = {
+    data: null,
+    loading: true,
+    error: null,
+  };
 
-  if (loading) return <p>Loading...</p>;
-  if (error) return <p>{error}</p>;
+  componentDidMount() {
+    this.fetchData();
+  }
 
-  return <>{data && render(data)}</>;
+  componentDidUpdate(prevProps: Props<T>) {
+    if (prevProps.endpoint !== this.props.endpoint) {
+      this.setState({ loading: true, error: null });
+      this.fetchData();
+    }
+  }
+
+  fetchData = () => {
+    apiRequest<T>(this.props.endpoint)
+      .then((res) => this.setState({ data: res }))
+      .catch((err) => this.setState({ error: err.message }))
+      .finally(() => this.setState({ loading: false }));
+  };
+
+  render() {
+    const { data, loading, error } = this.state;
+
+    if (loading) return <p>Loading...</p>;
+    if (error) return <p>No Results Found...</p>;
+
+    return <>{data && this.props.render(data)}</>;
+  }
 }
 
 export default DataFetcher;

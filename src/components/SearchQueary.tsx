@@ -1,3 +1,4 @@
+import styles from './searchQueary.module.css';
 interface Props {
   value: string;
   onChange: (value: string) => void;
@@ -14,16 +15,18 @@ function SearchQueary({ value, onChange, onSearch }: Props) {
   };
 
   return (
-    <div>
-      <label>Name</label>
-      <input
-        value={value}
-        onChange={handleChange}
-        type="text"
-        onKeyDown={handleKeyDown}
-        placeholder="Wubba Lubba Dub Dub"
-      />
-      <button onClick={onSearch}>Search</button>
+    <div className={styles.inputBox}>
+      <div className={styles.labelBox}>
+        <label>Search By Name</label>
+        <input
+          value={value}
+          onChange={handleChange}
+          type="text"
+          onKeyDown={handleKeyDown}
+          placeholder="Wubba Lubba Dub Dub"
+        />
+      </div>
+      <button onClick={onSearch}>Click</button>
     </div>
   );
 }

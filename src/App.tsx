@@ -2,6 +2,7 @@ import { Component } from 'react';
 import DataFetcher from './components/DataFetcher';
 import SearchQuery from './components/SearchQueary';
 import type { Character } from './types/character';
+import RenderList from './components/RenderList';
 
 type State = {
   query: string;
@@ -21,7 +22,7 @@ class App extends Component<Props, State> {
 
   handleSearch = () => {
     this.setState({ searchQuery: this.state.query });
-    localStorage.setItem('query', this.state.query);
+    localStorage.setItem('query', this.state.query.trim());
   };
 
   render() {
@@ -46,32 +47,17 @@ class App extends Component<Props, State> {
             prev,
           }) => {
             if (loading) return <p>Loading...</p>;
-            if (error) return <p>No Results Found...</p>;
+            if (error)
+              return <p>No Results Found..., please refresh the page</p>;
 
             return (
-              <div>
-                <ul>
-                  {data?.map((char) => (
-                    <li key={char.id}>
-                      <p>
-                        <span>Name: </span>
-                        {char.name}
-                      </p>
-                      <p>
-                        <span>Status: </span>
-                        {char.status}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-
-                <button onClick={loadPrev} disabled={!prev}>
-                  Prev
-                </button>
-                <button onClick={loadNext} disabled={!next}>
-                  Next
-                </button>
-              </div>
+              <RenderList
+                data={data}
+                loadNext={loadNext}
+                loadPrev={loadPrev}
+                next={next}
+                prev={prev}
+              />
             );
           }}
         />
